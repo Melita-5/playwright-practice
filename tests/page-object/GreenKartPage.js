@@ -14,6 +14,9 @@ export class GreenKartPage {
         this.priceInHeader = page.locator('.cart-info tr').filter({ hasText: 'Price' }).locator('strong');
         this.priceLocator = this.visibleProducts.locator('p.product-price');
         this.addCartButton = this.visibleProducts.getByRole('button', { name: 'ADD TO CART' });
+        this.cartButton = page.getByRole('img', { name: 'Cart' });
+        this.cartDialog = page.getByText('PROCEED TO CHECKOUT', { exact: true });
+        this.buttonCheckout = page.getByRole('button', { name: 'PROCEED TO CHECKOUT' });
     }
 
     // open the GreenKart start page
@@ -57,7 +60,7 @@ export class GreenKartPage {
      */
     async increaseQuantity(name, times) {
         for (let i = 0; i < times; i++) {
-            await this.getCard(name).getByRole('link', { name: '+' }).click()
+            await this.getCard(name).getByRole('link', { name: '+' }).click();
         }
     }
 
@@ -66,6 +69,14 @@ export class GreenKartPage {
      */
     async getQuantity(name) {
         return Number(await this.getCard(name).locator('input.quantity').inputValue());
+    }
+
+    async openCart() {
+        await this.cartButton.click();
+    }
+
+    async goToCheckout() {
+        await this.buttonCheckout.click();
     }
 }
 

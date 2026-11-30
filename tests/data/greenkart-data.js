@@ -1,4 +1,5 @@
 export const BASE_URL = 'https://rahulshettyacademy.com/seleniumPractise/#/';
+export const URL_CART = `${BASE_URL}cart`;
 
 // number of products on the page at the start (from the manual check)
 export const ALL_PRODUCTS_COUNT = 30;
@@ -38,3 +39,23 @@ export const QUANTITY_ORDER = [
     { name: 'Tomato', quantity: 3, cards: 1, addedItems: 1, price: 16, sum: 48 },
 ]
 
+export const PROMO = {
+    products: [
+        { name: 'Tomato' },
+        { name: 'Carrot' }
+    ],
+    total: 72,
+    valid: {
+        code: 'rahulshettyacademy',
+        message: 'Code applied ..!',
+        discount: '10%',
+        totalAfterDiscount: 64.8,
+    },
+
+    invalid: {
+        code: 'test',
+        message: 'Invalid code ..!',
+        discount: '0%',
+        totalAfterDiscount: 72,
+    },
+};
