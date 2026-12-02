@@ -17,6 +17,7 @@ export class GreenKartPage {
         this.cartButton = page.getByRole('img', { name: 'Cart' });
         this.cartDialog = page.getByText('PROCEED TO CHECKOUT', { exact: true });
         this.buttonCheckout = page.getByRole('button', { name: 'PROCEED TO CHECKOUT' });
+        this.topDealsLink = page.getByRole('link', { name: 'Top Deals' });
     }
 
     // open the GreenKart start page
@@ -78,7 +79,13 @@ export class GreenKartPage {
     async goToCheckout() {
         await this.buttonCheckout.click();
     }
-}
 
+    async openTopDeals() {
+        const newPagePromise = this.page.waitForEvent('popup');
+        await this.topDealsLink.click();
+        const newPage = await newPagePromise;
+        return newPage;
+    }
+}
 
 

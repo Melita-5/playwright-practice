@@ -174,3 +174,21 @@ for (let i = 0; i < colour2.length; i++) {
         }
     }
 }
+
+console.log('---------Exercise----------');
+const list = [4, 3, 2, 1];
+let ascending = true;
+let descending = true;
+
+//const list = [1, 2, 3, 4];
+
+for (let i = 1; i < list.length; i++) {
+    if (list[i - 1] > list[i]) {
+        ascending = false;
+    }
+    if (list[i - 1] < list[i]) {
+        descending = false;
+    }
+}
+
+console.log(`List is ${ascending ? 'Ascending' : descending ? 'Descending' : 'Unsorted'}`);

@@ -1,5 +1,6 @@
 export const BASE_URL = 'https://rahulshettyacademy.com/seleniumPractise/#/';
 export const URL_CART = `${BASE_URL}cart`;
+export const URL_TOP_DEAL = `${BASE_URL}offers`;
 
 // number of products on the page at the start (from the manual check)
 export const ALL_PRODUCTS_COUNT = 30;
@@ -59,3 +60,24 @@ export const PROMO = {
         totalAfterDiscount: 72,
     },
 };
+
+// for top deals tests
+export const TOP_DEALS_TABLE_ROWS = [
+    { rowsPerPage: 5, items: 5 },
+    { rowsPerPage: 10, items: 10 },
+    { rowsPerPage: 20, items: 19 }
+];
+
+export const PAGINATION_STEPS = [
+    { click: 'Next', firstName: 'Pineapple', backEnabled: true, forwardEnabled: true },
+    { click: 'Last', firstName: 'Beans', backEnabled: true, forwardEnabled: false },
+    { click: 'Previous', firstName: 'Chocolate', backEnabled: true, forwardEnabled: true },
+    { click: 'First', firstName: 'Wheat', backEnabled: false, forwardEnabled: true },
+    { click: '3', firstName: 'Chocolate', backEnabled: true, forwardEnabled: true },
+];
+
+export const SORT_STEPS = [
+    { clicks: 0, order: 'Descending', ariaSort: 'descending' },   // start: no click
+    { clicks: 1, order: 'Ascending', ariaSort: 'ascending' },    // +1 click
+    { clicks: 1, order: 'Descending', ariaSort: 'descending' },   // +1 click again
+];
