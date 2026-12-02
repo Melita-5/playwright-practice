@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { GreenKartPage } from '../page-object/GreenKartPage';
 import { TopDealsPage } from '../page-object/TopDealsPage';
-import { TOP_DEALS_TABLE_ROWS, PAGINATION_STEPS, SORT_STEPS } from '../data/greenkart-data';
+import { TOP_DEALS_TABLE_ROWS, PAGINATION_STEPS, SORT_STEPS, TOP_DEALS_PRODUCTS } from '../data/greenkart-data';
 import { getSortOrder } from '../utils/sort-utils';
 import { openTopDeals } from '../utils/open-pages';
 
@@ -97,7 +97,7 @@ test('Pagination buttons change the page and their state', async ({ page }) => {
 
 
 // 17d sort by name 
-test('clicking "Veg/fruit name" sorts the names alphabetically', async ({ page }) => {
+test('Clicking "Veg/fruit name" sorts the names alphabetically', async ({ page }) => {
     const topDeals = await openTopDeals(page);
 
     // check: the URL of the new tab
@@ -121,3 +121,37 @@ test('clicking "Veg/fruit name" sorts the names alphabetically', async ({ page }
         console.log(`'${cellText}' has '${order}' if you click ${clicks}`);
     }
 });
+
+
+// 17f
+for (const product of TOP_DEALS_PRODUCTS) {
+    const name = product.name;
+    const nextClick = product.nextClicks;
+    const price = product.price;
+    const productDiscount = product.discount;
+
+    test(`Price of "${name}" is found across pages`, async ({ page }) => {
+        // open Top Deals
+        const topDeals = await openTopDeals(page);
+        const row = topDeals.getRow(name);
+
+        // check: the URL of the new tab
+        await expect(topDeals.page).toHaveURL(topDeals.urlTopDeal);
+
+        // go through the pages until the product is shown (returns the number of Next clicks)
+        const clicks = await topDeals.goToProduct(name);
+
+        // check: the row is visible
+        await expect(row).toBeVisible();
+
+        // check: number of clicks = nextClicks
+        expect(clicks).toBe(nextClick);
+        console.log(`Number of clicks is ${clicks} and number from data is ${nextClick}!`);
+
+        // check: price and discount price (cells in the row)
+        await expect(row.locator('td').nth(1)).toHaveText(String(price));
+        await expect(row.locator('td').nth(2)).toHaveText(String(productDiscount));
+        console.log(`The product ${name} costs ${price} and with discount ${productDiscount}!`);
+    });
+}
+

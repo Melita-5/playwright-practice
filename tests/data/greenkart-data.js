@@ -81,3 +81,10 @@ export const SORT_STEPS = [
     { clicks: 1, order: 'Ascending', ariaSort: 'ascending' },    // +1 click
     { clicks: 1, order: 'Descending', ariaSort: 'descending' },   // +1 click again
 ];
+
+
+export const TOP_DEALS_PRODUCTS = [
+    { name: 'Rice', nextClicks: 0, price: 37, discount: 46, },
+    { name: 'Cherry', nextClicks: 2, price: 93, discount: 88 },
+    { name: 'Banana', nextClicks: 3, price: 87, discount: 77 }
+];

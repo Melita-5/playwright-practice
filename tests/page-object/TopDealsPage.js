@@ -30,4 +30,29 @@ export class TopDealsPage {
     async clickVegFruitHeader() {
         await this.vegFruitHeader.click()
     }
+
+    /** @param {string} name */
+    getRow(name) {
+        return this.topDealsRows.filter({ hasText: name });
+    }
+
+    /** @param {string} name */
+    async goToProduct(name) {
+        const row = this.getRow(name);
+        const nextButton = this.getPageButton('Next');
+        let clicks = 0;
+
+        // click Next WHILE the row is not on this page AND Next is still enabled
+        while (await row.count() === 0 && await nextButton.isEnabled()) {
+            // remember the first name BEFORE the click
+            const firstNameBefore = await this.nameCells.first().innerText();
+
+            await nextButton.click();
+            clicks = clicks + 1;
+
+            // wait until the first name is DIFFERENT (= the new page is shown)
+            await this.nameCells.first().filter({ hasNotText: firstNameBefore }).waitFor();
+        }
+        return clicks;
+    }
 }
