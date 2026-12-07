@@ -257,3 +257,57 @@ while (i < clicks.length) {
     console.log(`${clicks[i]} -> page ${page}`);
     i++;
 }
+
+
+
+
+// ============================================================
+// PART 4: MIX
+// ============================================================
+
+console.log('---- E1  WHILE + ARRAY');
+
+const fruits = ['Apple', 'Banana', 'Cherry', 'Mango'];
+let b = 0;
+
+while (b < fruits.length) {
+    console.log(`${fruits[b]}`);
+    b++;
+}
+
+
+console.log('---- E2  WHILE + includes');
+
+const pagesF = [
+    ['Apple', 'Banana'],
+    ['Cherry', 'Mango'],
+    ['Orange', 'Pear']
+];
+
+const name = 'Mango';
+let pageF = 0;
+let clicksF = 0;
+
+while (pageF < pagesF.length - 1 && !pagesF[pageF].includes(name)) {
+    pageF++;
+    clicksF++;
+}
+console.log(`Clicks: ${clicksF}`);
+
+
+
+console.log('---- E3  SWITCH');
+
+// Kaj bo izpisala funkcija?
+function describeButtonN(name) {
+    switch (name) {
+        case 'Next':
+            return 'Forward';
+        case 'Previous':
+            return 'Back';
+        default:
+            return 'Page ' + name;
+    }
+}
+
+console.log(describeButtonN('3'));
