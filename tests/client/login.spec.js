@@ -25,10 +25,10 @@ test('login with valid user opens the products page', async ({ page }) => {
     await expect(page).toHaveURL(CLIENT_URLS.dashboard);
 
     // check: products are visible
-    await expect(dashboardPage.product).toHaveCount(COUNT_PRODUCTS.count);
+    await expect(dashboardPage.productList).toHaveCount(COUNT_PRODUCTS.count);
 
     // check: first product
-    await expect(dashboardPage.product.first()).toContainText(FIRST_PRODUCT.name);
+    await expect(dashboardPage.productList.first()).toContainText(FIRST_PRODUCT.name);
 });
 
 // 18a-2

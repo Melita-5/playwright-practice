@@ -51,3 +51,9 @@ export const LOGIN_ERRORS = [
 
 export const COUNT_PRODUCTS = { count: 3 };
 export const FIRST_PRODUCT = { name: 'ADIDAS ORIGINAL' };
+
+
+export const CART_PRODUCTS = [
+    { name: 'ADIDAS ORIGINAL', cartCount: 1 },
+    { name: 'IPHONE 13 PRO', cartCount: 1 }
+];

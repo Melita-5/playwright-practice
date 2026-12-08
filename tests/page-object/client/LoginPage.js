@@ -1,5 +1,5 @@
 //@ts-check
-import { CLIENT_URLS, LOGIN_ERRORS } from '../../data/client-data';
+import { CLIENT_URLS } from '../../data/client-data';
 
 export class LoginPage {
 
@@ -9,7 +9,6 @@ export class LoginPage {
         this.emailField = page.getByRole('textbox', { name: 'email@example.com' });
         this.passwordField = page.getByPlaceholder('enter your passsword');
         this.loginBtn = page.getByRole('button', { name: 'Login' });
-        this.product = page.locator('div.card');
     }
 
     // open the login page (baseURL + /client)
