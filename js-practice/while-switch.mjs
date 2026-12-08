@@ -311,3 +311,30 @@ function describeButtonN(name) {
 }
 
 console.log(describeButtonN('3'));
+
+
+
+
+console.log('---- E4  SWITCH');
+
+const buttons1 = ['Next', 'First', 'Last', 'Home', 'Previous'];
+
+for (const buttonName of buttons1) {
+    function describeButton1(buttonName) {
+        switch (buttonName) {
+            case 'First':
+                return 'First page';
+            case 'Previous':
+                return 'Previous page';
+            case 'Next':
+                return 'Next page';
+            case 'Last':
+                return 'Last page';
+            default:
+                return 'Unknown button';
+        }
+    }
+    console.log(describeButton1(buttonName));
+}
+
+

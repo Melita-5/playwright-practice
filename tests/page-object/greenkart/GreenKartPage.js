@@ -1,5 +1,5 @@
 //@ts-check
-import { BASE_URL } from '../data/greenkart-data';
+import { BASE_URL } from '../../data/greenkart-data';
 
 export class GreenKartPage {
 

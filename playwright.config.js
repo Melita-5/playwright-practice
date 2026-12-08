@@ -1,4 +1,5 @@
 // @ts-check
+import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
@@ -26,6 +27,7 @@ export default defineConfig({
     //trace: 'on-first-retry',
     trace: 'retain-on-failure',
     //trace: 'on',
+    baseURL: 'https://rahulshettyacademy.com',
   },
 
   // MUST be chromium, firefox or webkit

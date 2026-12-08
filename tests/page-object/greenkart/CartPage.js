@@ -1,5 +1,5 @@
 //@ts-check
-import { URL_CART } from '../data/greenkart-data';
+import { URL_CART } from '../../data/greenkart-data';
 
 export class CartPage {
 

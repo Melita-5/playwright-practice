@@ -1,7 +1,7 @@
 //@ts-check
 import { test, expect } from '@playwright/test';
-import { GreenKartPage } from '../page-object/GreenKartPage';
-import { TopDealsPage } from '../page-object/TopDealsPage';
+import { GreenKartPage } from '../page-object/greenkart/GreenKartPage';
+import { TopDealsPage } from '../page-object/greenkart/TopDealsPage';
 import { TOP_DEALS_TABLE_ROWS, PAGINATION_STEPS, SORT_STEPS, TOP_DEALS_PRODUCTS } from '../data/greenkart-data';
 import { getSortOrder } from '../utils/sort-utils';
 import { openTopDeals } from '../utils/open-pages';

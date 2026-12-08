@@ -2,8 +2,8 @@
 
 import { expect } from '@playwright/test';
 import { TOP_DEALS_TABLE_ROWS } from '../data/greenkart-data';
-import { TopDealsPage } from '../page-object/TopDealsPage';
-import { GreenKartPage } from '../page-object/GreenKartPage';
+import { TopDealsPage } from '../page-object/greenkart/TopDealsPage';
+import { GreenKartPage } from '../page-object/greenkart/GreenKartPage';
 
 
 // opens Top Deals in a new tab and returns its remote (ready to use)

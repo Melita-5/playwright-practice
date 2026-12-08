@@ -1,8 +1,8 @@
 //@ts-check
 import { test, expect } from '@playwright/test';
 import { ALL_PRODUCTS_COUNT, PROMO } from '../data/greenkart-data'
-import { GreenKartPage } from '../page-object/GreenKartPage';
-import { CartPage } from '../page-object/CartPage';
+import { GreenKartPage } from '../page-object/greenkart/GreenKartPage';
+import { CartPage } from '../page-object/greenkart/CartPage';
 
 test.beforeEach(async ({ page }) => {
     const greenKart = new GreenKartPage(page);

@@ -1,0 +1,53 @@
+// data for the "client" app (rahulshettyacademy.com/client)
+
+export const USER = {
+    email: process.env.CLIENT_EMAIL ?? '',
+    password: process.env.CLIENT_PASSWORD ?? '',
+};
+
+
+export const CLIENT_URLS = {
+    start: '/client',
+    login: /auth\/login/,
+    dashboard: '/client/#/dashboard/dash',
+};
+
+
+
+export const LOGIN_ERRORS = [
+    {
+        case: 'wrong password',
+        email: USER.email,
+        password: 'test',
+        messages: ['Incorrect email or password.'],
+    },
+    {
+        case: 'wrong email format',
+        email: 'test1',
+        password: 'test',
+        messages: ['*Enter Valid Email'],
+    },
+    {
+        case: 'empty Email field',
+        email: '',
+        password: 'test',
+        messages: ['*Email is required'],
+    },
+    {
+        case: 'empty Password field',
+        email: 'test@m.com',
+        password: '',
+        messages: ['*Password is required'],
+    },
+    {
+        case: 'empty field',
+        email: '',
+        password: '',
+        messages: ['*Email is required', '*Password is required'],
+
+    }
+];
+
+
+export const COUNT_PRODUCTS = { count: 3 };
+export const FIRST_PRODUCT = { name: 'ADIDAS ORIGINAL' };

@@ -1,5 +1,5 @@
 //@ts-check
-import { URL_TOP_DEAL } from '../data/greenkart-data';
+import { URL_TOP_DEAL } from '../../data/greenkart-data';
 
 
 export class TopDealsPage {
