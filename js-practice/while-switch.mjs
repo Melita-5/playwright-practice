@@ -338,3 +338,30 @@ for (const buttonName of buttons1) {
 }
 
 
+console.log('---- E5  for + SWITCH');
+const buttons2 = ['Next', 'Next', 'Previous', 'First', 'Last', 'Home'];
+let page2 = 1;
+
+for (const button2 of buttons2) {
+    switch (button2) {
+        case 'Next':
+            page2++;
+            break;
+        case 'Previous':
+            page2--;
+            break;
+        case 'First':
+            page2 = 1;
+            break;
+        case 'Last':
+            page2 = 5;
+            break;
+        default:
+            break;
+    }
+    console.log(`page ${page2}`);
+} if (page2 < 1) {
+    page2 = 1;
+} if (page2 > 5) {
+    page2 = 5;
+}

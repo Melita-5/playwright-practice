@@ -55,5 +55,14 @@ export const FIRST_PRODUCT = { name: 'ADIDAS ORIGINAL' };
 
 export const CART_PRODUCTS = [
     { name: 'ADIDAS ORIGINAL', cartCount: 1 },
-    { name: 'IPHONE 13 PRO', cartCount: 1 }
+    { name: 'IPHONE 13 PRO', cartCount: 1 },
 ];
+
+
+export const CART_STEPS = [
+    { name: 'ADIDAS ORIGINAL', cartCount: 1 },
+    { name: 'IPHONE 13 PRO', cartCount: 2 },
+    { name: 'ZARA COAT 3', cartCount: 3 },
+];
+
+export const CART_ONE_PRODUCT = { name: 'ADIDAS ORIGINAL', cartCount: 1 };
