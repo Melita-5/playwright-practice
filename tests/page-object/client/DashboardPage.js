@@ -9,7 +9,8 @@ export class DashboardPage {
         this.url = CLIENT_URLS.dashboard;
         this.productList = page.locator('div.card');
         this.visibleProducts = this.productList.filter({ visible: true });
-        this.cartCount = page.getByRole('button', { name: /Cart/ }).locator('label');
+        this.cartButton = page.locator("[routerlink*='cart']");
+        this.cartCount = this.cartButton.locator('label');
         this.productAddedAlert = page.getByRole('alert', { name: 'Product Added To Cart' });
     }
 
@@ -24,6 +25,10 @@ export class DashboardPage {
     /** @param {string} name */
     async addToCart(name) {
         await this.getProduct(name).getByRole('button', { name: 'Add To Cart' }).click();
+    }
+
+    async goToCart() {
+        await this.cartButton.click();
     }
 
 }

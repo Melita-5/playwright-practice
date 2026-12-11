@@ -10,8 +10,10 @@ export const CLIENT_URLS = {
     start: '/client',
     login: /auth\/login/,
     dashboard: '/client/#/dashboard/dash',
+    cart: '/client/#/dashboard/cart',
+    order: /dashboard\/order/,
+    orderDetails: '/client/#/dashboard/order-details/',    // the beginning only
 };
-
 
 
 export const LOGIN_ERRORS = [
@@ -55,14 +57,19 @@ export const FIRST_PRODUCT = { name: 'ADIDAS ORIGINAL' };
 
 export const CART_PRODUCTS = [
     { name: 'ADIDAS ORIGINAL', cartCount: 1 },
-    { name: 'IPHONE 13 PRO', cartCount: 1 },
+    { name: 'iphone 13 pro', cartCount: 1 },
 ];
 
 
 export const CART_STEPS = [
     { name: 'ADIDAS ORIGINAL', cartCount: 1 },
-    { name: 'IPHONE 13 PRO', cartCount: 2 },
+    { name: 'iphone 13 pro', cartCount: 2 },
     { name: 'ZARA COAT 3', cartCount: 3 },
 ];
 
 export const CART_ONE_PRODUCT = { name: 'ADIDAS ORIGINAL', cartCount: 1 };
+
+export const ORDER = {
+    countryText: 'ind',
+    country: 'British Indian Ocean Territory',
+};
