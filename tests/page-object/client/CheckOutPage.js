@@ -2,7 +2,7 @@
 import { CLIENT_URLS } from "../../data/client-data";
 
 
-export class CheckoutPage {
+export class CheckOutPage {
 
     /** @param {import('@playwright/test').Page} page */
     constructor(page) {

@@ -1,7 +1,7 @@
 //@ts-check
 import { CLIENT_URLS } from '../../data/client-data';
 
-export class OrderPage {
+export class OrdersPage {
 
     /** @param {import('@playwright/test').Page} page */
     constructor(page) {
