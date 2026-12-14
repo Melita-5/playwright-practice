@@ -15,11 +15,11 @@ test.beforeEach(async ({ page }) => {
     // open the login page
     await loginPage.goto();
     // check: you are on the login page (URL)
-    await expect(page).toHaveURL(CLIENT_URLS.login);
+    await expect(page).toHaveURL(loginPage.url);
     // login with USER email and password
     await loginPage.login(USER.email, USER.password);
     // check: the URL is the dashboard
-    await expect(page).toHaveURL(CLIENT_URLS.dashboard);
+    await expect(page).toHaveURL(dashboardPage.url);
     // check: products are visible
     await expect(dashboardPage.productList).toHaveCount(COUNT_PRODUCTS.count);
 });

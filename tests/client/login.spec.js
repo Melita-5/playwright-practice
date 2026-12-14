@@ -16,13 +16,13 @@ test('login with valid user opens the products page', async ({ page }) => {
     await loginPage.goto();
 
     // check: you are on the login page (URL)
-    await expect(page).toHaveURL(CLIENT_URLS.login);
+    await expect(page).toHaveURL(loginPage.url);
 
     // login with USER email and password
     await loginPage.login(USER.email, USER.password);
 
     // check: the URL is the dashboard
-    await expect(page).toHaveURL(CLIENT_URLS.dashboard);
+    await expect(page).toHaveURL(dashboardPage.url);
 
     // check: products are visible
     await expect(dashboardPage.productList).toHaveCount(COUNT_PRODUCTS.count);
@@ -41,7 +41,7 @@ for (const item of LOGIN_ERRORS) {
         await loginPage.goto();
 
         // check: you are on the login page (URL)
-        await expect(page).toHaveURL(CLIENT_URLS.login);
+        await expect(page).toHaveURL(loginPage.url);
 
 
         // login with email and password
@@ -55,6 +55,6 @@ for (const item of LOGIN_ERRORS) {
         console.log(`Case '${item.case}' shows: ${item.messages}`);
 
         // check: you are still on the login page
-        await expect(page).toHaveURL(CLIENT_URLS.login);
+        await expect(page).toHaveURL(loginPage.url);
     });
 }

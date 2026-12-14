@@ -14,8 +14,9 @@ export const CLIENT_URLS = {
     dashboard: '/client/#/dashboard/dash',
     cart: '/client/#/dashboard/cart',
     order: /dashboard\/order/,
-    orderDetails: '/client/#/dashboard/order-details/',
+    orderDetails: /dashboard\/order-details/,
     thanks: /dashboard\/thanks/,
+    myOrders: '/client/#/dashboard/myorders',
 };
 
 
