@@ -195,6 +195,7 @@ test.only('after the order the thank-you page shows the order number', async ({ 
     // check: the order number is not empty
     expect(orderId).not.toBe('');
     expect(orderId.length).toBe(24);
+    console.log(orderId.length);
 
     // console.log the order number
     console.log(`Order Id is: ${orderId}`);
