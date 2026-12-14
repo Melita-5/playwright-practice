@@ -22,7 +22,7 @@ export class CheckoutPage {
         // type the text slowly
         await this.countryField.pressSequentially(text, { delay: 100 });
         // click the suggestion with this country name
-        this.countryList.getByText(country, { exact: true }).click();
+        await this.countryList.getByText(country, { exact: true }).click();
     }
 
     async placeOrder() {

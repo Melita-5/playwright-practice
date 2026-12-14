@@ -1,5 +1,7 @@
 // data for the "client" app (rahulshettyacademy.com/client)
 
+import { ThankYouPage } from "../page-object/client/ThankYouPage";
+
 export const USER = {
     email: process.env.CLIENT_EMAIL ?? '',
     password: process.env.CLIENT_PASSWORD ?? '',
@@ -12,7 +14,8 @@ export const CLIENT_URLS = {
     dashboard: '/client/#/dashboard/dash',
     cart: '/client/#/dashboard/cart',
     order: /dashboard\/order/,
-    orderDetails: '/client/#/dashboard/order-details/',    // the beginning only
+    orderDetails: '/client/#/dashboard/order-details/',
+    thanks: /dashboard\/thanks/,
 };
 
 
