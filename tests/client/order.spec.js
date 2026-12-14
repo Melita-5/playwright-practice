@@ -125,7 +125,7 @@ test('order can be placed from the cart', async ({ page }) => {
 
 
 // 18c-3
-test.only('after the order the thank-you page shows the order number', async ({ page }) => {
+test('after the order the thank-you page shows the order number', async ({ page }) => {
 
     // create the page objects: DashboardPage, ClientCartPage, CheckoutPage
     const dashboardPage = new DashboardPage(page);
