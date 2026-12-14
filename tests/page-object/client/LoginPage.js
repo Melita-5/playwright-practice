@@ -6,6 +6,7 @@ export class LoginPage {
     /** @param {import('@playwright/test').Page} page */
     constructor(page) {
         this.page = page;
+        this.url = CLIENT_URLS.login;
         this.emailField = page.getByRole('textbox', { name: 'email@example.com' });
         this.passwordField = page.getByPlaceholder('enter your passsword');
         this.loginBtn = page.getByRole('button', { name: 'Login' });
