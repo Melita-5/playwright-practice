@@ -365,3 +365,35 @@ for (const button2 of buttons2) {
 } if (page2 > 5) {
     page2 = 5;
 }
+
+console.log('---- E6  while + SWITCH');
+const clicksA = ['Next', 'Next', 'Previous', 'Last', 'First', 'Next'];
+
+let pageA = 1;
+const LAST_PAGE_A = 4;
+let a = 0;
+
+while (a < clicksA.length) {
+    switch (clicks[a]) {
+        case 'Next':
+            pageA++;
+            break;
+        case 'Previous':
+            pageA--;
+            break;
+        case 'First':
+            pageA = 1;
+            break;
+        case 'Last':
+            pageA = LAST_PAGE_A;
+            break;
+        default:
+            break;
+    }
+    console.log(`Page is ${pageA}`)
+    a++;
+    if (pageA < 1) { pageA = 1 }
+    if (pageA > 4) { pageA = LAST_PAGE_A }
+}
+
+

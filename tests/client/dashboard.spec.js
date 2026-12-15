@@ -1,33 +1,15 @@
 //@ts-check
-import { test, expect } from '@playwright/test';
-import { CLIENT_URLS, USER, COUNT_PRODUCTS, CART_PRODUCTS, CART_STEPS, CART_ONE_PRODUCT } from '../data/client-data';
-import { LoginPage } from '../page-object/client/LoginPage';
-import { DashboardPage } from '../page-object/client/DashboardPage';
-
+import { test, expect } from '../fixtures/client-fixtures';
+import { CART_PRODUCTS, CART_STEPS, CART_ONE_PRODUCT } from '../data/client-data';
 
 // Task 18b: client - dashboard
 
-test.beforeEach(async ({ page }) => {
-    // login remote
-    const loginPage = new LoginPage(page);
-    const dashboardPage = new DashboardPage(page);
-
-    // open the login page
-    await loginPage.goto();
-    // check: you are on the login page (URL)
-    await expect(page).toHaveURL(loginPage.url);
-    // login with USER email and password
-    await loginPage.login(USER.email, USER.password);
-    // check: the URL is the dashboard
-    await expect(page).toHaveURL(dashboardPage.url);
-    // check: products are visible
-    await expect(dashboardPage.productList).toHaveCount(COUNT_PRODUCTS.count);
-});
 
 // 18b-1
-test('One product can be added to the cart', async ({ page }) => {
-    // create the page object: new DashboardPage(page)
-    const dashboardPage = new DashboardPage(page);
+test('One product can be added to the cart', async ({ loggedIn }) => {
+
+    const dashboardPage = loggedIn.dashboardPage;
+
     const productName = CART_PRODUCTS[0].name;
     const cartCount = CART_PRODUCTS[0].cartCount;
 
@@ -45,9 +27,10 @@ test('One product can be added to the cart', async ({ page }) => {
 
 // 18b-2
 for (const product of CART_PRODUCTS) {
-    test(`Product ${product.name} is added to the cart`, async ({ page }) => {
-        // create the page object: new DashboardPage(page)
-        const dashboardPage = new DashboardPage(page);
+    test(`Product ${product.name} is added to the cart`, async ({ loggedIn }) => {
+
+        const dashboardPage = loggedIn.dashboardPage;
+
         const productName = product.name;
         const cartCount = product.cartCount;
 
@@ -65,9 +48,9 @@ for (const product of CART_PRODUCTS) {
 
 
 // 18b-3
-test('Several products are added one by one and the number at Cart grows', async ({ page }) => {
-    // create the page object: new DashboardPage(page)
-    const dashboardPage = new DashboardPage(page);
+test('Several products are added one by one and the number at Cart grows', async ({ loggedIn }) => {
+
+    const dashboardPage = loggedIn.dashboardPage;
 
     for (const product of CART_STEPS) {
         const productName = product.name;
@@ -87,9 +70,9 @@ test('Several products are added one by one and the number at Cart grows', async
 
 
 // 18b-4
-test('The same product added twice is counted only once', async ({ page }) => {
-    // create the page object: new DashboardPage(page)
-    const dashboardPage = new DashboardPage(page);
+test('The same product added twice is counted only once', async ({ loggedIn }) => {
+
+    const dashboardPage = loggedIn.dashboardPage;
 
     const productName = CART_ONE_PRODUCT.name;
     const cartCount = CART_ONE_PRODUCT.cartCount;
