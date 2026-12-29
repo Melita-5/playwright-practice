@@ -77,3 +77,22 @@ export const ORDER = {
     countryText: 'ind',
     country: 'British Indian Ocean Territory',
 };
+
+// for API tests
+export const API_PRODUCT = {
+    "_id": "6960ea76c941646b7a8b3dd5",
+    "productName": "iphone 13 pro",
+    "productCategory": "electronics",
+    "productSubCategory": "mobiles",
+    "productPrice": 55000,
+    "productDescription": "Apple phone",
+    "productImage": "https://rahulshettyacademy.com/api/ecom/uploads/productImage_1767959158182.jpg",
+    "productRating": "0",
+    "productTotalOrders": "0",
+    "productStatus": true,
+    "productFor": "women",
+    "productAddedBy": "admin",
+    "__v": 0
+};
+
+export const WRONG_TOKEN = { token: 'abc', message: 'Session Timeout' };
