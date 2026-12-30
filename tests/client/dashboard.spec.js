@@ -27,7 +27,7 @@ test('One product can be added to the cart', async ({ loggedIn }) => {
 
 // 18b-2
 for (const product of CART_PRODUCTS) {
-    test.only(`Product ${product.name} is added to the cart`, async ({ loggedIn }) => {
+    test(`Product ${product.name} is added to the cart`, async ({ loggedIn }) => {
         console.log('Run test');
         const dashboardPage = loggedIn.dashboardPage;
 
