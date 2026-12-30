@@ -4,6 +4,8 @@ import { POManager } from '../page-object/client/POManager';
 import { USER, COUNT_PRODUCTS, CART_PRODUCTS, ORDER, API_PRODUCT } from '../data/client-data';
 import { CheckOutPage } from '../page-object/client/CheckOutPage';
 import { OrderDetailsPage } from '../page-object/client/OrderDetailsPage';
+import { request } from 'node:http';
+
 
 /**
  * @typedef {Object} ClientFixtures
@@ -14,7 +16,9 @@ import { OrderDetailsPage } from '../page-object/client/OrderDetailsPage';
  * @property {string} orderId
  * @property {{token: string, userId:string}} apiLogin
  * @property {string} apiOrderId
+ * @property {string} apiCartWithProduct
  */
+
 
 export const test = base.extend(
     /** @type {import('@playwright/test').Fixtures<ClientFixtures, {}, import('@playwright/test').PlaywrightTestArgs & import('@playwright/test').PlaywrightTestOptions, import('@playwright/test').PlaywrightWorkerArgs & import('@playwright/test').PlaywrightWorkerOptions>} */
@@ -116,16 +120,12 @@ export const test = base.extend(
                     userPassword: USER.password
                 }
             });
-            // check: status is 200
             expect(response.status()).toBe(200);
 
-            // read the body (await!)
             const body = await response.json();
 
-            // check: message
             expect(body.message).toBe("Login Successfully");
 
-            // check: token is not empty
             const token = body.token;
             const userId = body.userId;
             expect(token).toBeTruthy();
@@ -148,7 +148,6 @@ export const test = base.extend(
             });
             expect(orderResponse.status()).toBe(201);
 
-            // read the body (await!)
             const orderBody = await orderResponse.json();
             const ordersId = orderBody.orders[0];
             const productOrderId = orderBody.productOrderId;
@@ -158,6 +157,24 @@ export const test = base.extend(
             expect(productOrderId).toContain(API_PRODUCT._id);
             expect(message).toBe('Order Placed Successfully');
             await use(ordersId);
+        },
+
+        apiCartWithProduct: async ({ request, apiLogin }, use) => {
+            const cartResponse = await request.post('/api/ecom/user/add-to-cart', {
+                headers: {
+                    Authorization: apiLogin.token,
+                },
+                data: {
+                    _id: apiLogin.userId,
+                    product: API_PRODUCT
+                }
+            });
+            expect(cartResponse.status()).toBe(200);
+
+            const cartBody = await cartResponse.json();
+
+            expect(cartBody.message).toBe('Product Added To Cart');
+            await use(API_PRODUCT._id);
         },
     })
 );

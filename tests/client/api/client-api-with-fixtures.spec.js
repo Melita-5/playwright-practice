@@ -1,32 +1,12 @@
 //@ts-check
 import { test, expect } from '../../fixtures/client-fixtures';
-import { API_PRODUCT, LOGIN_ERRORS, USER, WRONG_TOKEN, ORDER } from '../../data/client-data';
-import { request } from 'node:http';
+import { API_PRODUCT, ORDER } from '../../data/client-data';
+import { getCartCount } from '../../utils/client-api-helpers';
 
 
-test('A2: cart count is at least 1 after adding a product', async ({ request, apiLogin }) => {
-    // ADD TO CART
-    const cartResponse = await request.post('/api/ecom/user/add-to-cart', {
-        headers: {
-            Authorization: apiLogin.token,
-        },
-        data: {
-            _id: apiLogin.userId,
-            product: API_PRODUCT
-        }
-    });
-    expect(cartResponse.status()).toBe(200);
-
-    const cartBody = await cartResponse.json();
-    expect(cartBody.message).toBe('Product Added To Cart');
-
-
+test('A2: cart count is at least 1 after adding a product', async ({ request, apiLogin, apiCartWithProduct }) => {
     // GET CART COUNT
-    const countResponse = await request.get('/api/ecom/user/get-cart-count/6b1658f6f1e24e33a3e70f78', {
-        headers: {
-            Authorization: apiLogin.token,
-        }
-    })
+    const countResponse = await getCartCount(request, apiLogin.token, apiLogin.userId)
     expect(countResponse.status()).toBe(200);
 
     const countBody = await countResponse.json();
@@ -38,33 +18,9 @@ test('A2: cart count is at least 1 after adding a product', async ({ request, ap
 
 
 
-test('A7: product can be removed from the cart', async ({ request, apiLogin }) => {
-    // ADD TO CART
-    const cartResponse = await request.post('/api/ecom/user/add-to-cart', {
-        headers: {
-            Authorization: apiLogin.token,
-        },
-        data: {
-            _id: apiLogin.userId,
-            product: API_PRODUCT
-        }
-    });
-    // check: status is 200
-    expect(cartResponse.status()).toBe(200);
-
-    // read the body (await!)
-    const cartBody = await cartResponse.json();
-
-    // check: message
-    expect(cartBody.message).toBe('Product Added To Cart');
-
-
+test('A7: product can be removed from the cart', async ({ request, apiLogin, apiCartWithProduct }) => {
     // GET CART COUNT
-    const countResponseBefore = await request.get(`/api/ecom/user/get-cart-count/${apiLogin.userId}`, {
-        headers: {
-            Authorization: apiLogin.token,
-        }
-    })
+    const countResponseBefore = await getCartCount(request, apiLogin.token, apiLogin.userId);
     expect(countResponseBefore.status()).toBe(200);
 
     const countBody = await countResponseBefore.json();
@@ -72,7 +28,7 @@ test('A7: product can be removed from the cart', async ({ request, apiLogin }) =
     expect(countBefore).toBeGreaterThanOrEqual(1);
 
     // DELETE PRODUCT FROM CART
-    const deleteCartResponse = await request.delete(`/api/ecom/user/remove-from-cart/${apiLogin.userId}/${API_PRODUCT._id}`, {
+    const deleteCartResponse = await request.delete(`/api/ecom/user/remove-from-cart/${apiLogin.userId}/${apiCartWithProduct}`, {
         headers: {
             Authorization: apiLogin.token,
         },
@@ -85,11 +41,7 @@ test('A7: product can be removed from the cart', async ({ request, apiLogin }) =
     expect(cartMessage).toBe('Product Removed from cart');
 
     // GET CART COUNT
-    const countResponseAfter = await request.get(`/api/ecom/user/get-cart-count/${apiLogin.userId}`, {
-        headers: {
-            Authorization: apiLogin.token,
-        }
-    })
+    const countResponseAfter = await getCartCount(request, apiLogin.token, apiLogin.userId);
     expect(countResponseAfter.status()).toBe(200);
 
     const countBodyAfter = await countResponseAfter.json();
