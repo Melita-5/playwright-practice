@@ -1,7 +1,7 @@
 //@ts-check
 import { test as base, expect } from '@playwright/test';
 import { POManager } from '../page-object/client/POManager';
-import { USER, COUNT_PRODUCTS, CART_PRODUCTS, ORDER } from '../data/client-data';
+import { USER, COUNT_PRODUCTS, CART_PRODUCTS, ORDER, API_PRODUCT } from '../data/client-data';
 import { CheckOutPage } from '../page-object/client/CheckOutPage';
 import { OrderDetailsPage } from '../page-object/client/OrderDetailsPage';
 
@@ -12,6 +12,8 @@ import { OrderDetailsPage } from '../page-object/client/OrderDetailsPage';
  * @property {import('../page-object/client/DashboardPage').DashboardPage} dashboard
  * @property {import('../page-object/client/ClientCartPage').ClientCartPage} cartWithProduct
  * @property {string} orderId
+ * @property {{token: string, userId:string}} apiLogin
+ * @property {string} apiOrderId
  */
 
 export const test = base.extend(
@@ -105,6 +107,57 @@ export const test = base.extend(
             expect(orderId).not.toBe('');
 
             await use(orderId);
+        },
+
+        apiLogin: async ({ request }, use) => {
+            const response = await request.post('/api/ecom/auth/login', {
+                data: {
+                    userEmail: USER.email,
+                    userPassword: USER.password
+                }
+            });
+            // check: status is 200
+            expect(response.status()).toBe(200);
+
+            // read the body (await!)
+            const body = await response.json();
+
+            // check: message
+            expect(body.message).toBe("Login Successfully");
+
+            // check: token is not empty
+            const token = body.token;
+            const userId = body.userId;
+            expect(token).toBeTruthy();
+            await use({ token, userId });
+        },
+
+        apiOrderId: async ({ request, apiLogin }, use) => {
+            const orderResponse = await request.post('/api/ecom/order/create-order', {
+                headers: {
+                    Authorization: apiLogin.token,
+                },
+                data: {
+                    orders: [
+                        {
+                            country: ORDER.country,
+                            productOrderedId: API_PRODUCT._id,
+                        }
+                    ]
+                }
+            });
+            expect(orderResponse.status()).toBe(201);
+
+            // read the body (await!)
+            const orderBody = await orderResponse.json();
+            const ordersId = orderBody.orders[0];
+            const productOrderId = orderBody.productOrderId;
+            const message = orderBody.message;
+
+            expect(ordersId).toBeTruthy();
+            expect(productOrderId).toContain(API_PRODUCT._id);
+            expect(message).toBe('Order Placed Successfully');
+            await use(ordersId);
         },
     })
 );
